@@ -1,0 +1,9 @@
+# Raw data and generated database
+data/
+*.db
+*.xlsx
+*.XLSX
+
+# Python
+__pycache__/
+.venv/
