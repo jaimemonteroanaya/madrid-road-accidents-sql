@@ -2,7 +2,7 @@
 
 SQL analysis of every road accident with victims in Spain in 2024, focused on **Madrid city** and compared with the rest of the country. The data are the official microdata published by Spain's traffic authority (DGT): **101,996 accidents**, one row per accident.
 
-The project loads the raw Excel file into a **SQLite** database with a fact table and six lookup tables, then answers 13 business questions with SQL, from basic filters to CTEs and window functions.
+The raw Excel file was loaded into a **SQLite** database (`accidents_2024.db`) with a fact table and six lookup tables. The project then answers 13 business questions with SQL, from basic filters to CTEs and window functions.
 
 ## Key findings
 
@@ -92,30 +92,25 @@ LIMIT 10;
 
 ## How to run it
 
-```bash
-pip install -r requirements.txt
-python scripts/build_database.py   # downloads the DGT file and creates accidents_2024.db
-python scripts/make_charts.py      # redraws the charts in images/
-```
+1. Download `accidents_2024.db`.
+2. Open it in [DB Browser for SQLite](https://sqlitebrowser.org/) and go to the *Execute SQL* tab.
+3. Open `sql/02_analysis.sql` and run any query.
 
-Then open `accidents_2024.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) or run the queries with `sqlite3 accidents_2024.db < sql/02_analysis.sql`. The window functions in question 13 need SQLite 3.25 or later.
+From the command line: `sqlite3 accidents_2024.db < sql/02_analysis.sql`. The window functions in question 13 need SQLite 3.25 or later. `sql/01_schema.sql` shows how the tables are defined.
 
 ## Project structure
 
 ```
+├── accidents_2024.db           SQLite database
 ├── sql/
 │   ├── 01_schema.sql           tables, keys and lookup values
 │   └── 02_analysis.sql         the 13 questions
-├── scripts/
-│   ├── build_database.py       Excel → SQLite
-│   └── make_charts.py          charts for this README
-├── images/                     charts (SVG)
-└── requirements.txt
+└── images/                     charts of the main results
 ```
 
 ## Data source
 
-Dirección General de Tráfico (DGT), *Microdatos de accidentes con víctimas 2024* and its data dictionary, published at [dgt.es](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/). The raw file and the generated database are not stored in this repository; the build script downloads the file.
+Dirección General de Tráfico (DGT), *Microdatos de accidentes con víctimas 2024* and its data dictionary, published at [dgt.es](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/). The raw Excel file is not stored in this repository; `accidents_2024.db` contains the columns used in the analysis.
 
 ## Author
 
