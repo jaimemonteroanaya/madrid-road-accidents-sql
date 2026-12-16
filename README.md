@@ -1,8 +1,8 @@
 # Road Accidents in Madrid: SQL Analysis
 
-SQL analysis of every road accident with victims in Spain in 2024, focused on **Madrid city** and compared with the rest of the country. The data are the official microdata published by Spain's traffic authority (DGT): **101,996 accidents**, one row per accident.
+SQL project for the *Data Handling and Data Visualization* course: an analysis of every road accident with victims in Spain in 2024, focused on **Madrid city** and compared with the rest of the country. The data are the official microdata published by Spain's traffic authority (DGT): **101,996 accidents**, one row per accident.
 
-The raw Excel file was loaded into a **SQLite** database (`accidents_2024.db`) with a fact table and six lookup tables. The project then answers 13 business questions with SQL, from basic filters to CTEs and window functions.
+The raw Excel file was loaded into a **SQLite** database (`data/accidents_2024.db`) with a fact table and six lookup tables. The project then answers 13 business questions with SQL, from basic filters to CTEs and window functions.
 
 ## Key findings
 
@@ -30,7 +30,7 @@ Madrid city is selected with its INE municipality code, `municipality_code = 280
 
 ## Questions answered
 
-All queries are in [`sql/analysis.sql`](sql/analysis.sql).
+All queries are in [`src/analysis.sql`](src/analysis.sql).
 
 | # | Question | SQL used |
 |---|----------|----------|
@@ -82,26 +82,29 @@ LIMIT 10;
 | 4 | Zaragoza | 1,599 | 44 | 27.5 | 2.5 |
 | 5 | Almería | 1,503 | 40 | 26.6 | 2.2 |
 
-## How to run it
-
-1. Download `accidents_2024.db`.
-2. Open it in [DB Browser for SQLite](https://sqlitebrowser.org/) and go to the *Execute SQL* tab.
-3. Open `sql/analysis.sql` and run any query.
-
-From the command line: `sqlite3 accidents_2024.db < sql/analysis.sql`. The window functions in question 13 need SQLite 3.25 or later.
-
 ## Project structure
 
 ```
-├── accidents_2024.db           SQLite database
-└── sql/
-    └── analysis.sql            the 13 questions
+├── data/
+│   └── accidents_2024.db           SQLite database
+└── src/
+    └── analysis.sql                the 13 questions
 ```
 
-## Data source
+## Run it
 
-Dirección General de Tráfico (DGT), *Microdatos de accidentes con víctimas 2024* and its data dictionary, published at [dgt.es](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/). The raw Excel file is not stored in this repository; `accidents_2024.db` contains the columns used in the analysis.
+1. Download `data/accidents_2024.db`.
+2. Open it in [DB Browser for SQLite](https://sqlitebrowser.org/) and go to the *Execute SQL* tab.
+3. Open `src/analysis.sql` and run any query.
 
-## Author
+From the command line: `sqlite3 data/accidents_2024.db < src/analysis.sql`. The window functions in question 13 need SQLite 3.25 or later.
 
-Jaime Montero Anaya, Business Analytics student at Universidad Autónoma de Madrid. [LinkedIn](https://www.linkedin.com/in/jaime-montero-anaya-5b64b12a3)
+## Data
+
+Dirección General de Tráfico (DGT), *Microdatos de accidentes con víctimas 2024* and its data dictionary, published at [dgt.es](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/). The raw Excel file is not stored in this repository; `data/accidents_2024.db` contains the columns used in the analysis.
+
+---
+
+Built by **Jaime Montero Anaya** as part of the *Data Handling and Data Visualization* course in the Bachelor in Business Analytics at Universidad Autónoma de Madrid. Code and comments are in English.
+
+[LinkedIn](https://www.linkedin.com/in/jaime-montero-anaya-5b64b12a3) · [More projects](https://github.com/jaimemonteroanaya)
