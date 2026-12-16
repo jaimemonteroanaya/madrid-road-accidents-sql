@@ -12,14 +12,6 @@ The raw Excel file was loaded into a **SQLite** database (`accidents_2024.db`) w
 - **Night-time accidents are fewer but more serious.** Between 0:00 and 6:00, 10.9% of accidents leave someone killed or seriously injured, more than twice the afternoon rate (4.8%).
 - **Rain does not make accidents more severe.** In the Madrid region, accidents in light rain are less often serious (4.0%) than in clear weather (7.2%). A likely reason is that people drive more slowly in rain, although this data cannot show the cause.
 
-![Accidents by hour](images/accidents_by_hour.svg)
-
-![Severity by accident type](images/severity_by_accident_type.svg)
-
-![Severity by time band](images/severity_by_time_band.svg)
-
-![Deaths per 1,000 accidents by province](images/deaths_per_1000_by_province.svg)
-
 ## Database
 
 ```
@@ -38,7 +30,7 @@ Madrid city is selected with its INE municipality code, `municipality_code = 280
 
 ## Questions answered
 
-All queries are in [`sql/02_analysis.sql`](sql/02_analysis.sql).
+All queries are in [`sql/analysis.sql`](sql/analysis.sql).
 
 | # | Question | SQL used |
 |---|----------|----------|
@@ -94,18 +86,16 @@ LIMIT 10;
 
 1. Download `accidents_2024.db`.
 2. Open it in [DB Browser for SQLite](https://sqlitebrowser.org/) and go to the *Execute SQL* tab.
-3. Open `sql/02_analysis.sql` and run any query.
+3. Open `sql/analysis.sql` and run any query.
 
-From the command line: `sqlite3 accidents_2024.db < sql/02_analysis.sql`. The window functions in question 13 need SQLite 3.25 or later. `sql/01_schema.sql` shows how the tables are defined.
+From the command line: `sqlite3 accidents_2024.db < sql/analysis.sql`. The window functions in question 13 need SQLite 3.25 or later.
 
 ## Project structure
 
 ```
 ├── accidents_2024.db           SQLite database
-├── sql/
-│   ├── 01_schema.sql           tables, keys and lookup values
-│   └── 02_analysis.sql         the 13 questions
-└── images/                     charts of the main results
+└── sql/
+    └── analysis.sql            the 13 questions
 ```
 
 ## Data source
