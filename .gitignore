@@ -1,4 +1,5 @@
-# Raw data
-data/
+# Raw DGT files (not stored in the repository)
 *.xlsx
 *.XLSX
+.DS_Store
+Thumbs.db
